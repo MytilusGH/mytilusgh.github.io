@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mytilus for Grasshopper - by ElMagico23 (Niccolò Dambrosio)</title>
+<meta name="description" content="Mytilus is a free plugin for Grasshopper in Rhino 8: geometry, mesh and canvas tools, optional AI components, and a few surprises. Made by ElMagico23.">
+<style>
+  :root { --blue:#224cbe; --azure:#4e84f0; --ink:#1b2333; --mute:#5b6577; --bg:#f6f8fc; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; color:var(--ink); background:var(--bg); }
+  header { background:linear-gradient(135deg,var(--azure),var(--blue)); color:#fff; padding:64px 20px 56px; text-align:center; }
+  header h1 { margin:0 0 6px; font-size:2.4rem; letter-spacing:.2px; }
+  header .by { opacity:.9; margin:0 0 14px; }
+  header .tag { font-style:italic; font-size:1.15rem; margin:0 0 26px; }
+  .btn { display:inline-block; background:#fff; color:var(--blue); font-weight:600; padding:11px 22px; border-radius:10px; text-decoration:none; margin:4px; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+  .btn.ghost { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.8); box-shadow:none; }
+  main { max-width:880px; margin:0 auto; padding:34px 20px 60px; }
+  h2 { margin:44px 0 12px; font-size:1.5rem; color:var(--blue); }
+  p { margin:0 0 14px; }
+  .gifs img { width:100%; border-radius:12px; box-shadow:0 4px 18px rgba(20,40,100,.15); margin:10px 0 18px; background:#fff; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+  .card { background:var(--card); border-radius:12px; padding:16px 18px; box-shadow:0 2px 10px rgba(20,40,100,.08); }
+  .card h3 { margin:0 0 4px; font-size:1.05rem; }
+  .card p { margin:0; color:var(--mute); font-size:.95rem; }
+  .note { background:#eaf0ff; border-left:4px solid var(--blue); padding:12px 16px; border-radius:8px; }
+  ol, ul { padding-left:22px; margin:0 0 14px; }
+  code { background:#e9edf6; padding:1px 6px; border-radius:5px; font-size:.92em; }
+  a { color:var(--blue); }
+  footer { text-align:center; color:var(--mute); font-size:.9rem; padding:0 20px 40px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Mytilus for Grasshopper</h1>
+  <p class="by">by ElMagico23 (Niccolò Dambrosio)</p>
+  <p class="tag">Flex your mussel and shape your shell.</p>
+  <a class="btn" href="https://github.com/MytilusGH/Mytilus/releases?from=pages">Download</a>
+  <a class="btn ghost" href="https://github.com/MytilusGH/Mytilus?from=pages">GitHub</a>
+</header>
+
+<main>
+  <p>Mytilus is a plugin for Grasshopper in Rhino 8. It grew out of my daily work: every step I repeated more than twice became a component. Some are tools, some are surprises. Free, Rhino 8 for Windows. <strong>Coming 9 December 2026.</strong></p>
+
+  <div class="gifs">
+    <img src="https://raw.githubusercontent.com/MytilusGH/Mytilus/main/docs/graphmapper.gif" alt="GraphMapper+ in action" loading="lazy">
+    <img src="https://raw.githubusercontent.com/MytilusGH/Mytilus/main/docs/meshbrush.gif" alt="Mesh Brush Live in action" loading="lazy">
+  </div>
+
+  <h2>Tools, no key needed</h2>
+  <div class="grid">
+    <div class="card"><h3>GraphMapper+</h3><p>A custom graph mapper with presets, editable points and falloff.</p></div>
+    <div class="card"><h3>Mesh Brush Live</h3><p>Pull, push and smooth a mesh with a brush, live in the viewport.</p></div>
+    <div class="card"><h3>Mesh Edge Blend</h3><p>Pull the naked edge of one mesh onto another, with a soft falloff and picked points you can tune.</p></div>
+    <div class="card"><h3>Cage Optimizer</h3><p>Evens out the control cage of a SubD (edge lengths, squarer quads) without changing the shape.</p></div>
+    <div class="card"><h3>SubD Fit Optimizer</h3><p>Moves the control vertices of a SubD so its limit surface hugs a target mesh, keeping the cage clean.</p></div>
+    <div class="card"><h3>Ariadne</h3><p>Finds the Rhino objects referenced by the selected components, even hidden or locked ones.</p></div>
+  </div>
+
+  <h2>AI components, bring your own key</h2>
+  <div class="grid">
+    <div class="card"><h3>Athena</h3><p>Groups, names and explains your definition, tidies the layout, cleans up duplicates and diagnoses errors.</p></div>
+    <div class="card"><h3>Circe</h3><p>Finds blocks of components worth turning into C# components and helps you turn them into one.</p></div>
+    <div class="card"><h3>Poseidon</h3><p>A chat that creates and edits C# script components right on your canvas.</p></div>
+    <div class="card"><h3>Tiresias</h3><p>Learns your habits from your own definitions and suggests the next component.</p></div>
+  </div>
+  <p class="note" style="margin-top:16px">You pay Anthropic directly for what you use: paste your API key once in Cerberus. Nothing is sent until you press Run or send a message, and the exact text is shown first. The key goes only to api.anthropic.com, with no server in between. Details are in the <a href="https://github.com/MytilusGH/Mytilus#ai-components-your-key-and-your-data">README</a>.</p>
+
+  <h2>Install</h2>
+  <ol>
+    <li><strong>Package Manager</strong> (once published): in Rhino run <code>_PackageManager</code>, search for <code>mytilus</code>, install, restart Rhino.</li>
+    <li><strong>Manual</strong>: download the zip from <a href="https://github.com/MytilusGH/Mytilus/releases?from=pages">Releases</a>, right-click it, Properties, tick <strong>Unblock</strong>, unzip into the Grasshopper Components folder (File &gt; Special Folders &gt; Components Folder) and restart Rhino.</li>
+  </ol>
+
+  <h2>About</h2>
+  <p>I'm Nico, a computational designer, architect by training. I was born in Bari, where the sea is warm and focaccia is in the air, and I now live in Portland, where the air is in the rain and focaccia is... MIA. Can't complain.</p>
+  <p>By night, ElMagico creates Mytilus: tools for geometry, meshes and the canvas. Not the ones your definitions deserve, but the ones they need. Plus a few that no one needs, but we all deserve. Made on his own time, on his own laptop. adidas was not consulted.</p>
+  <p><a href="https://www.linkedin.com/in/nico-dambrosio">LinkedIn</a> · <a href="https://github.com/ElMagico23">GitHub</a> · <a href="https://www.icd.uni-stuttgart.de/team/Dambrosio/">ICD Stuttgart</a></p>
+</main>
+
+<footer>
+  Made by ElMagico23. Free to use, including in commercial work; please do not resell or redistribute it (<a href="https://github.com/MytilusGH/Mytilus/blob/main/LICENSE.txt">license</a>).<br>
+  Sounds from Pixabay (<a href="https://github.com/MytilusGH/Mytilus/blob/main/CREDITS.txt">credits</a>).
+</footer>
+
+</body>
+</html>
