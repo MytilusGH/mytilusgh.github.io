@@ -10,7 +10,7 @@
   :root { --blue:#224cbe; --azure:#4e84f0; --ink:#1b2333; --mute:#5b6577; --bg:#f6f8fc; --card:#fff; }
   * { box-sizing:border-box; }
   body { margin:0; font:16px/1.6 "Segoe UI", system-ui, -apple-system, sans-serif; color:var(--ink); background:var(--bg); }
-  header { background:linear-gradient(135deg,var(--azure),var(--blue)); color:#fff; padding:64px 20px 56px; text-align:center; }
+  header { background:linear-gradient(90deg,rgba(6,10,24,.55),rgba(6,10,24,0) 65%),url(https://raw.githubusercontent.com/MytilusGH/Mytilus/main/docs/hero.jpg) right center/cover no-repeat #0a1230; color:#fff; padding:88px max(20px,8vw) 80px; text-align:left; }
   header h1 { margin:0 0 6px; font-size:2.4rem; letter-spacing:.2px; }
   header .by { opacity:.9; margin:0 0 14px; }
   header .tag { font-style:italic; font-size:1.15rem; margin:0 0 26px; }
@@ -29,6 +29,7 @@
   code { background:#e9edf6; padding:1px 6px; border-radius:5px; font-size:.92em; }
   a { color:var(--blue); }
   footer { text-align:center; color:var(--mute); font-size:.9rem; padding:0 20px 40px; }
+  @media (max-width:700px) { header { text-align:center; padding:72px 20px 64px; background:linear-gradient(rgba(6,10,24,.45),rgba(6,10,24,.45)),url(https://raw.githubusercontent.com/MytilusGH/Mytilus/main/docs/hero.jpg) 78% center/cover no-repeat #0a1230; } }
 </style>
 </head>
 <body>
