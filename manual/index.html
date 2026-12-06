@@ -1,5 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mytilus – User Manual</title><meta name="description" content="User manual for Mytilus, a free Grasshopper plugin for Rhino 8 on Windows. Made by ElMagico23.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 @font-face{font-family:Caslon;font-weight:400;src:url(fonts/caslon-400-normal.woff2)}
 @font-face{font-family:Caslon;font-weight:400;font-style:italic;src:url(fonts/caslon-400-italic.woff2)}
@@ -7,9 +8,13 @@
 :root{--ink:#1b1f24;--navy:#070c1c;--blue:#2f5fc0;--line:#dfe3ec}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;font:18px/1.55 Caslon,Georgia,serif;color:var(--ink);background:#fff}
-.hero{background:url(https://raw.githubusercontent.com/MytilusGH/Mytilus/main/docs/hero-wide.jpg) right center/auto 100% no-repeat #060d24;color:#fff;padding:88px max(20px,8vw) 80px}
-.hero h1{font-size:2.4rem;line-height:1.2;margin:0 0 6px;font-weight:700;letter-spacing:.2px}
-.hero p{margin:0;font-size:1.15rem;font-style:italic;color:#fff}.hero p a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.6)}
+.hero{background:url(https://raw.githubusercontent.com/MytilusGH/Mytilus/main/docs/hero-wide.jpg) right center/auto 100% no-repeat #060d24;color:#fff;padding:88px max(20px,8vw) 80px;text-align:left}
+.hero h1,.hero .by,.hero .tag{font-family:"Libre Caslon Text",Caslon,Georgia,serif}
+.hero h1{margin:0 0 6px;font-size:2.4rem;line-height:1.2;letter-spacing:.2px}
+.hero .by{opacity:.9;margin:0 0 14px;font-size:1rem}.hero .by a{color:inherit;text-decoration:underline}
+.hero .tag{font-style:italic;font-size:1.15rem;margin:0 0 26px}
+.btn{display:inline-block;background:#fff;color:#224cbe;font:600 16px/1.4 'Segoe UI',system-ui,sans-serif;padding:11px 22px;border-radius:10px;text-decoration:none;margin:4px;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.8);box-shadow:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:56px}
 nav{position:sticky;top:0;align-self:start;padding:34px 0;max-height:100vh;overflow:auto;font-size:16px}
 nav b{display:block;margin-bottom:10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#6b7280}
@@ -31,9 +36,10 @@ figcaption{font-style:italic;font-size:16px;color:#555;margin-top:8px;line-heigh
 .end{margin-top:56px}
 footer{border-top:1px solid var(--line);padding:26px 28px;text-align:center;color:#6b7280;font-size:15px}
 @media(max-width:860px){.wrap{display:block}nav{position:static;max-height:none;padding:20px 0 0;border-bottom:1px solid var(--line);padding-bottom:16px}nav a{display:inline-block;border:0;padding:3px 10px 3px 0}
-body{font-size:17px}.hero{padding:56px 20px 48px}}
+body{font-size:17px}}
+@media(max-width:700px){.hero{text-align:center;padding:72px 20px 64px;background:linear-gradient(rgba(6,10,24,.3),rgba(6,10,24,.3)),url(https://raw.githubusercontent.com/MytilusGH/Mytilus/main/docs/hero-wide.jpg) 96% center/auto 100% no-repeat #060d24}}
 </style></head><body>
-<header class="hero"><h1>Mytilus</h1><p>User Manual · by <a href="https://github.com/ElMagico23">ElMagico23</a></p></header>
+<header class="hero"><h1>Mytilus User Manual</h1><p class="by">by <a href="https://github.com/ElMagico23">ElMagico23</a></p><p class="tag">Flex your mussel and shape your shell.</p><a class="btn" href="https://github.com/MytilusGH/Mytilus/releases?from=pages">Download</a><a class="btn ghost" href="https://github.com/MytilusGH/Mytilus?from=pages">GitHub</a></header>
 <div class="wrap"><nav><b>Contents</b><a href="#install">Install</a><a href="#find-the-right-component">Find the right component</a><a href="#curves">Curves</a><a href="#mesh">Mesh</a><a href="#surface">Surface</a><a href="#subd-and-optimization">SubD and optimization</a><a href="#tree-operations">Tree operations</a><a href="#canvas-and-interface">Canvas and interface</a><a href="#ai-powered">AI powered</a><a href="#where-mytilus-saves-data">Where Mytilus saves data</a><a href="#workflows">Workflows</a><a href="#troubleshooting">Troubleshooting</a><a href="#credits">Credits</a></nav><main><!doctype html><meta charset="utf-8">
 <p>Mytilus is a free plugin for Grasshopper in Rhino 8 for Windows. One of its main strengths is bringing AI into your everyday work as seamlessly as possible, without leaving Grasshopper: you describe what you need, and you get suggestions or new script components directly on your canvas, ready to check and edit. AI also helps you organize and understand your definitions and turn the steps you keep repeating into components of your own. Alongside this, a set of geometry and canvas tools fills gaps where Grasshopper has no ready-made component, for tasks that matter in specific workflows. The AI features use your own Anthropic API key, billed by Anthropic; the other tools work without it.</p><p>This manual covers 44 components; the surprises are left for you to find.</p>
 <h2 id="install">Install</h2>
